@@ -1,0 +1,33 @@
+# 1. Python Önbellek Dosyaları
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 2. Sanal Ortamlar (Kütüphanelerin Yüklendiği Yer)
+.venv/
+venv/
+env/
+.env
+
+# 3. Veritabanı ve FAISS İndeksleri (Lokalde kalmalı)
+src/database/*.db
+src/database/*.faiss
+*.sqlite3
+
+# 4. Yapay Zeka Modelleri (GitHub'ın 100MB sınırını aşmamak için)
+models/*.h5
+models/*.keras
+models/*.pt
+
+# 5. İşletim Sistemi ve IDE Kalıntıları
+.DS_Store
+.vscode/
+.idea/
+
+# 6. Üretilen Veriler ve Proje Çıktıları
+data/images_augmented/
+data/images_earthquake/
+data/cogaltilmis_eslestirme.csv
+poster_grafikleri/
+# Not: Orijinal 199 resmi de yüklemek istemiyorsan alt satırın başındaki '#' işaretini kaldır:
+data/images/
