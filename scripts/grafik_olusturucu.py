@@ -19,7 +19,7 @@ poster_dir = os.path.join(base_dir, 'poster_grafikleri')
 os.makedirs(poster_dir, exist_ok=True)
 
 plt.style.use('seaborn-v0_8-whitegrid')
-plt.rcParams.update({'font.size': 12, 'font.family': 'sans-serif'})
+plt.rcParams.update({'font.size': 22, 'font.family': 'sans-serif'})
 
 def ciz_model_karsilastirma():
     print("İşlem: Model karşılaştırma grafiği oluşturuluyor...")
@@ -31,28 +31,33 @@ def ciz_model_karsilastirma():
     x = np.arange(len(modeller))
     width = 0.35
 
-    fig, ax = plt.subplots(figsize=(8, 6))
+    # Grafik genişliği artırıldı (Legend'a dışarıda yer açmak için)
+    fig, ax = plt.subplots(figsize=(10, 6))
+    
     rects1 = ax.bar(x - width/2, top1, width, label='Top-1 İsabet', color='#3498db')
     rects2 = ax.bar(x + width/2, top5, width, label='Top-5 İsabet', color='#2ecc71')
 
-    ax.set_ylabel('Başarı Oranı (%)', fontweight='bold')
-    ax.set_title('Bozulmuş Veriler Üzerinde Performans Karşılaştırması', pad=20, fontweight='bold', fontsize=14)
+    ax.set_ylabel('Başarı Oranı (%)', fontweight='bold', fontsize=22)
+    #ax.set_title('Bozulmuş Veriler Üzerinde Performans Karşılaştırması', pad=20, fontweight='bold', fontsize=15)
     ax.set_xticks(x)
-    ax.set_xticklabels(modeller, fontweight='bold')
-    ax.legend(loc='lower right')
+    ax.set_xticklabels(modeller, fontweight='bold', fontsize=18)
     ax.set_ylim(0, 115)
+
+    # DÜZELTME: Gösterge (Legend) tamamen dışarı taşındı
+    ax.legend(bbox_to_anchor=(1.02, 1), loc='upper left', borderaxespad=0., fontsize=11, frameon=True)
 
     for rects in [rects1, rects2]:
         for rect in rects:
             height = rect.get_height()
             ax.annotate(f'%{height:.1f}',
                         xy=(rect.get_x() + rect.get_width() / 2, height),
-                        xytext=(0, 3), 
+                        xytext=(0, 5), 
                         textcoords="offset points",
-                        ha='center', va='bottom', fontweight='bold')
+                        ha='center', va='bottom', fontweight='bold', fontsize=22)
 
+    # Legend'ın kesilmemesi için layout ayarı
     plt.tight_layout()
-    plt.savefig(os.path.join(poster_dir, '1_Model_Karsilastirma.png'), dpi=300)
+    plt.savefig(os.path.join(poster_dir, '1_Model_Karsilastirma.png'), dpi=300, bbox_inches='tight')
     plt.close()
 
 def ciz_dayaniklilik_radari():
@@ -69,22 +74,29 @@ def ciz_dayaniklilik_radari():
     eski_model += eski_model[:1]
     yeni_model += yeni_model[:1]
 
-    fig, ax = plt.subplots(figsize=(8, 8), subplot_kw=dict(polar=True))
+    # DÜZELTME: Tuval boyutu büyütüldü (Genişlik ve Yükseklik 10x10 yapıldı)
+    fig, ax = plt.subplots(figsize=(10, 10), subplot_kw=dict(polar=True))
     
-    ax.plot(angles, eski_model, linewidth=2, linestyle='dashed', label='Temel Model', color='#e74c3c')
+    ax.plot(angles, eski_model, linewidth=2, linestyle='dashed', label='ResNet50', color='#e74c3c')
     ax.fill(angles, eski_model, '#e74c3c', alpha=0.1)
     
-    ax.plot(angles, yeni_model, linewidth=2, linestyle='solid', label='Eğitilmiş Model', color='#2ecc71')
+    ax.plot(angles, yeni_model, linewidth=2, linestyle='solid', label='Dental-Net', color='#2ecc71')
     ax.fill(angles, yeni_model, '#2ecc71', alpha=0.25)
 
     ax.set_xticks(angles[:-1])
-    ax.set_xticklabels(kategoriler, fontweight='bold', size=10)
+    
+    # DÜZELTME: Yazı boyutu büyütüldü ve etiketler grafikten uzaklaştırıldı (pad=25)
+    ax.tick_params(axis='x', pad=25)
+    ax.set_xticklabels(kategoriler, fontweight='bold', size=22)
+    
     ax.set_ylim(0, 100)
-    ax.set_title('Çevresel Bozulmalara Karşı Model Direnci', size=14, fontweight='bold', pad=20)
-    ax.legend(loc='upper right', bbox_to_anchor=(1.3, 1.1))
+    #ax.set_title('Çevresel Bozulmalara Karşı Model Direnci', size=16, fontweight='bold', pad=40)
+    
+    # Legend dışarıya güvenli bir bölgeye alındı
+    ax.legend(loc='upper right', bbox_to_anchor=(1.25, 1.15), fontsize=11)
 
     plt.tight_layout()
-    plt.savefig(os.path.join(poster_dir, '2_Dayaniklilik_Radari.png'), dpi=300)
+    plt.savefig(os.path.join(poster_dir, '2_Dayaniklilik_Radari.png'), dpi=300, bbox_inches='tight')
     plt.close()
 
 def ciz_tsne_vektor_uzayi():
@@ -147,7 +159,7 @@ def ciz_tsne_vektor_uzayi():
         plt.title('Biyometrik Vektör Uzayı Dağılımı (t-SNE)', fontweight='bold', fontsize=16)
         plt.legend(title="Sınıflar", bbox_to_anchor=(1.05, 1), loc='upper left')
         plt.tight_layout()
-        plt.savefig(os.path.join(poster_dir, '3_tSNE_Vektor_Uzayi.png'), dpi=300)
+        plt.savefig(os.path.join(poster_dir, '3_tSNE_Vektor_Uzayi.png'), dpi=300, bbox_inches='tight')
         plt.close()
 
 if __name__ == "__main__":
