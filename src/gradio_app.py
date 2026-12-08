@@ -100,7 +100,7 @@ def tablo_satir_secildi(evt: gr.SelectData, state_paths):
         return None
     return state_paths[evt.index[0]]
 
-with gr.Blocks(theme=gr.themes.Soft(), title="Dental Biyometrik Sistem") as app:
+with gr.Blocks(theme=gr.themes.Soft(), title="Dental-Net") as app:
     current_matches_state = gr.State([])
     
     gr.HTML("""
@@ -159,5 +159,5 @@ with gr.Blocks(theme=gr.themes.Soft(), title="Dental Biyometrik Sistem") as app:
     )
 
 if __name__ == "__main__":
-    print("Arayüz başlatılıyor...")
+    print("Arayüz başlatılıyor")
     app.launch(share=False, server_port=7860, inbrowser=True)

@@ -59,7 +59,7 @@ def veri_seti_analizi_yap():
                 print("  ... ve devamı.")
                 break
     else:
-        print("⚠️ Uyarı: Model eğitimi (Siamese Network) yapabilmek için")
+        print("Uyarı: Model eğitimi (Siamese Network) yapabilmek için")
         print("aynı kişiye ait farklı röntgenlere (eşleşen çiftlere) ihtiyacımız var.")
 
 if __name__ == "__main__":
